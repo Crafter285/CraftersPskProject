@@ -48,7 +48,7 @@ func _process(delta):
 		puzzle_pole_handle.rotation_degrees.y -= rotate_speed * delta
 	if abs(puzzle_pole_handle.rotation_degrees.y - handle_rotation.y) < 1.0:
 		puzzle_pole_handle.rotation_degrees.y = handle_rotation.y
-	
+
 	if wire.visible:
 		if Grabpack.grabpack.wire_powered and not is_powered:
 			top_mesh.get_surface_override_material(0).next_pass = POWER_POLE_ADV_ON
@@ -86,7 +86,7 @@ func grab_hand(hand):
 	if hand:
 		if Grabpack.right_hand.hand_retracting:
 			if not wire.visible: return
-			
+
 			animation_player.play("hit_back")
 			hand_grab.update_every_frame = true
 			hand_grab.usable_while_retracting = true
@@ -95,21 +95,21 @@ func grab_hand(hand):
 			Grabpack.right_hand.right_wire_special.retract_paused = true
 			await animation_player.animation_finished
 			wire.hide()
-			
+
 			is_powered = false
 			top_mesh.get_surface_override_material(0).next_pass = null
 			powering.stop()
-			
+
 			Grabpack.right_hand.right_wire_special.retract_paused = false
 			hand_grab.usable_while_retracting = false
 			Grabpack.right_hand.right_wire_special.next_retract_point()
 		else:
 			if wire.visible: return
-			
+
 			animation_player.play("hit")
 			wire.show()
-			
-			if Grabpack.grabpack.wire_powered: 
+
+			if Grabpack.grabpack.wire_powered:
 				top_mesh.get_surface_override_material(0).next_pass = POWER_POLE_ADV_ON
 				powering.play()
 				is_powered = true
@@ -124,7 +124,7 @@ func grab_hand(hand):
 	else:
 		if Grabpack.left_hand.hand_retracting:
 			if not wire.visible: return
-			
+
 			animation_player.play("hit_back")
 			hand_grab.update_every_frame = true
 			hand_grab.usable_while_retracting = true
@@ -133,22 +133,22 @@ func grab_hand(hand):
 			Grabpack.left_hand.left_wire_special.get_last_point().hide()
 			await animation_player.animation_finished
 			wire.hide()
-			
+
 			is_powered = false
 			top_mesh.get_surface_override_material(0).next_pass = null
 			powering.stop()
-			
+
 			Grabpack.left_hand.left_wire_special.retract_paused = false
 			hand_grab.usable_while_retracting = false
 			Grabpack.left_hand.left_wire_special.next_retract_point()
-			
+
 		else:
 			if wire.visible: return
-			
+
 			animation_player.play("hit")
 			wire.show()
-			
-			if Grabpack.grabpack.wire_powered: 
+
+			if Grabpack.grabpack.wire_powered:
 				top_mesh.get_surface_override_material(0).next_pass = POWER_POLE_ADV_ON
 				powering.play()
 				is_powered = true
@@ -171,7 +171,6 @@ func hand_launch():
 	if is_turret:
 		hand_grab_turret.release_grip()
 		hand_node.hand_grab_point = ray_cast_3d.get_collision_point()
-		#hand_node.wire_unwrap = true
 		return
 	if pushing:
 		hand_grab.enabled = false

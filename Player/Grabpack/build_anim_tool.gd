@@ -5,11 +5,10 @@ extends Node
 @export var animation_player: AnimationPlayer
 @export var node: Node3D
 @export var anim_name: String
-@export var interval: float = 0.1   # Time between keyframes in the animation
-@export var wait_time: float = 0.1  # Delay (seconds) between adding each keyframe so you can see it happen
+@export var interval: float = 0.1
+@export var wait_time: float = 0.1
 
 func _ready():
-	# Make sure we can yield in the editor
 	set_process(false)
 
 func build():
@@ -24,7 +23,6 @@ func build():
 		return
 
 	var animation: Animation = animation_player.get_animation(anim_name)
-	# Remove any existing position/rotation tracks for this node
 	for i in range(animation.get_track_count() - 1, -1, -1):
 		if animation.track_get_path(i) == node.get_path() and (
 			animation.track_get_type(i) == Animation.TYPE_POSITION_3D
@@ -32,7 +30,6 @@ func build():
 		):
 			animation.remove_track(i)
 
-	# Add new tracks
 	var pos_track = animation.add_track(Animation.TYPE_POSITION_3D)
 	animation.track_set_path(pos_track, node.get_path())
 
@@ -43,10 +40,9 @@ func build():
 	var t := 0.0
 
 	print("🎬 Starting to build keyframes for '%s'..." % anim_name)
-	
+
 	await get_tree().create_timer(2.0).timeout
 	while t <= anim_length:
-		# Record the node's *current* position & rotation in the editor
 		var pos = node.position
 		var rot = node.rotation
 
@@ -56,10 +52,7 @@ func build():
 		print("🟩 Added keyframe at t=%.2f | pos=%s | rot=%s" % [t, str(pos), str(rot)])
 
 		t += interval
-		#if not animation_player.is_playing() and t > interval-0.01:
-			#animation_player.play(anim_name)
 
-		# Wait so you can visually see it progress in the editor
 		await get_tree().create_timer(wait_time).timeout
 
 	print("✅ Done building keyframes!")

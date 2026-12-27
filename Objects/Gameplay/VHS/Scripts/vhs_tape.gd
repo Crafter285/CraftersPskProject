@@ -1,9 +1,7 @@
 @tool
 extends StaticBody3D
 
-##The color of the VHS tape
 @export var tape_color: Color = "ffffff"
-##The title of the tape
 @export var title: String = "Tape"
 @export var has_description: bool = false
 @export var description: String = "none"

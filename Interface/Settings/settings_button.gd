@@ -33,7 +33,7 @@ func _ready():
 		$HSlider.value = setting_default_value
 	if multi_option:
 		current_option = int(setting_default_value)
-	
+
 	connect("mouse_entered", Callable(send_data))
 	setting_node = get_node(settings_root)
 	connect("mouse_exited", Callable(setting_node.setting_exited))
@@ -45,7 +45,7 @@ func _ready():
 	if has_node("HSlider"):
 		var slider: HSlider = get_node("HSlider")
 		slider.connect("value_changed", Callable(new_vis))
-	
+
 	pressed.connect( func(): clicked())
 	mouse_entered.connect( func(): set_hover(true))
 	mouse_exited.connect( func(): set_hover(false))
@@ -59,7 +59,7 @@ func set_hover(value: bool):
 	new_vis()
 func clicked():
 	if on_arrow == 0: return
-	
+
 	if multi_option:
 		var previous_option: int = current_option
 		current_option+=on_arrow
@@ -74,21 +74,21 @@ func clicked():
 			get_node("Anim").play("pressL" if on_arrow < 0 else "pressR")
 			get_node("Changed").play()
 		slider.value += on_arrow*slider.step
-	
+
 	new_vis()
 func new_vis(_optional = 10.0):
 	if no_setting_data: return
 	GameSettings.change_setting(setting_code_name, $HSlider.value if is_slider else current_option)
-	
+
 	if has_node("HSlider"):
 		@warning_ignore("incompatible_ternary")
 		var slider_value = int(get_node("HSlider").value) if get_node("HSlider").step==snapped(get_node("HSlider").step, 1.0) else snappedf(get_node("HSlider").value, float(slider_step))
 		if slider_value is float:
 			slider_value = round(slider_value*1000.0) / 1000.0
 		$Label.text = str(slider_value, slider_symbol)
-	
+
 	get_node("Label").modulate = "ffffff" if hovered else "9b9faa"
-	
+
 	if multi_option:
 		get_node("Label").text = options[current_option]
 		get_node("ShiftL").modulate = "5d5d5d" if current_option == 0 else ("ffffff" if hovered else "9b9faa")
@@ -100,10 +100,10 @@ func new_vis(_optional = 10.0):
 
 func shiftL() -> void:
 	on_arrow = -1
-	
+
 func shiftR() -> void:
 	on_arrow = 1
-	
+
 func off_shift() -> void:
 	on_arrow = 0
 	new_vis()

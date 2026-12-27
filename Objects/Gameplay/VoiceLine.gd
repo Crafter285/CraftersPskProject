@@ -19,27 +19,27 @@ var has_played: bool = false
 func _ready():
 	audio_player = AudioStreamPlayer3D.new()
 	add_child(audio_player)
-	
+
 	if voice_path != "":
 		var audio_stream = load(voice_path)
 		if audio_stream:
 			audio_player.stream = audio_stream
 		else:
 			push_error("Failed to load audio file: " + voice_path)
-	
+
 	if show_text:
 		call_deferred("create_ui")
-	
+
 	body_entered.connect(_on_area_3d_body_entered)
 
 func create_ui():
 	ui_label = RichTextLabel.new()
-	
+
 	var name_hex = name_color.to_html()
 	var text_hex = text_color.to_html()
 	ui_label.bbcode_enabled = true
 	ui_label.text = "[center][color=#" + name_hex + "]" + name_text + "[/color]: [color=#" + text_hex + "]" + text_content + "[/color][/center]"
-	
+
 	ui_label.anchor_left = 0.5
 	ui_label.anchor_right = 0.5
 	ui_label.anchor_top = 1.0
@@ -50,26 +50,26 @@ func create_ui():
 	ui_label.offset_bottom = -50
 	ui_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	ui_label.grow_vertical = Control.GROW_DIRECTION_END
-	
+
 	ui_label.add_theme_font_size_override("normal_font_size", 36)
 	ui_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.8))
 	ui_label.add_theme_constant_override("shadow_offset_x", 2)
 	ui_label.add_theme_constant_override("shadow_offset_y", 2)
 	ui_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 1.0))
 	ui_label.add_theme_constant_override("outline_size", 4)
-	
+
 	ui_label.fit_content = true
 	ui_label.scroll_active = false
 	ui_label.z_index = 1000
 	ui_label.visible = false
-	
+
 	get_tree().root.add_child(ui_label)
 
 func _on_area_3d_body_entered(body: Node3D):
 	if body.is_in_group("Player") or body.name == "Player":
 		if play_once and has_played:
 			return
-		
+
 		play_voice()
 
 func play_voice():
@@ -77,7 +77,7 @@ func play_voice():
 		audio_player.volume_db = linear_to_db(volume)
 		audio_player.play()
 		has_played = true
-		
+
 		if ui_label and show_text:
 			ui_label.visible = true
 			await audio_player.finished

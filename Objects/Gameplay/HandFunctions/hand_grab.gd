@@ -58,7 +58,7 @@ func _process(_delta):
 			if not grab_marker.has_node("PreviewHand"):
 				var new_preview_hand = preload("res://Objects/Gameplay/preview_hand.tscn").instantiate()
 				grab_marker.add_child(new_preview_hand)
-			
+
 			if grab_marker.has_node("PreviewHand"):
 				if grab_marker.get_node("PreviewHand").cur_anim != grab_animation:
 					grab_marker.get_node("PreviewHand").play(grab_animation)
@@ -101,7 +101,7 @@ func hand_grabbed(area):
 						return
 				if Grabpack.left_hand.holding_object: return
 				emit_signal("grabbed", false)
-				if relative_to_grab_point: 
+				if relative_to_grab_point:
 					grab_marker.global_position = Grabpack.left_hand.global_position
 					grab_marker.global_rotation = Grabpack.left_hand.global_rotation
 				update_hand_position(false)
@@ -116,24 +116,13 @@ func hand_grabbed(area):
 						return
 				if Grabpack.right_hand.holding_object: return
 				emit_signal("grabbed", true)
-				if relative_to_grab_point: 
+				if relative_to_grab_point:
 					grab_marker.global_position = Grabpack.right_hand.global_position
 					grab_marker.global_rotation = Grabpack.right_hand.global_rotation
 				update_hand_position(true)
 				grabR = true
 func hand_released(_area):
 	pass
-	#if enabled:
-		#if area.is_in_group("LeftHandArea") and grabL and (both_hand or not only_hand):
-			#grabbed_left = false
-			#pulling_left = false
-			#emit_signal("let_go", false)
-			#grabL = false
-		#elif area.is_in_group("RightHandArea") and grabR and (both_hand or only_hand):
-			#grabbed_right = false
-			#pulling_right = false
-			#emit_signal("let_go", true)
-			#grabR = false
 
 func update_hand_position(hand: bool):
 	if hand:
@@ -171,7 +160,7 @@ func _enter_tree():
 		new_collision.name = "CollisionShape3D"
 		add_child(new_collision)
 		new_collision.owner = get_tree().edited_scene_root
-		
+
 		var new_marker: Marker3D = Marker3D.new()
 		new_marker.name = "HandPositionMarker"
 		add_child(new_marker)

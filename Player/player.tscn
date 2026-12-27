@@ -7451,24 +7451,19 @@ height = 1.0
 [sub_resource type="Shader" id="Shader_vx8o5"]
 code = "shader_type canvas_item;
 
-// Uniforms
 uniform sampler2D screen_texture : hint_screen_texture;
-uniform float grain_amount : hint_range(0.0, 1.0) = 0.05; // Adjust the amount of grain
-uniform float grain_size : hint_range(0.1, 50.0) = 1.0; // Adjust the size of the grain
-uniform float grain_speed : hint_range(0.0, 10.0) = 1.0; // How fast the grain changes
+uniform float grain_amount : hint_range(0.0, 1.0) = 0.05;
+uniform float grain_size : hint_range(0.1, 50.0) = 1.0;
+uniform float grain_speed : hint_range(0.0, 10.0) = 1.0;
 
-// Built-in TIME variable animates automatically
 void fragment() {
     vec4 original_color = texture(screen_texture, SCREEN_UV);
 
-    // Animated random noise
     float t = TIME * grain_speed;
     float noise = fract(sin(dot(UV * grain_size + vec2(t, t * 1.37), vec2(12.9898, 78.233))) * 43758.5453);
 
-    // Center around 0
     noise = (noise - 0.5) * 2.0;
 
-    // Apply grain
     original_color.rgb += noise * grain_amount;
 
     COLOR = clamp(original_color, 0.0, 1.0);

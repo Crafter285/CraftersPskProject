@@ -19,7 +19,7 @@ func _ready() -> void:
 	hand_grab.enabled = false
 	hand_grab.pulled.connect(_on_hand_grab_pulled)
 	hand_grab.let_go.connect(_on_hand_grab_let_go)
-	
+
 	var audio = AudioStreamPlayer3D.new()
 	audio.name = "ChargeSound"
 	audio.stream = load("res://CraftersPskExtension/Materials/PressureStuff/SW_SFX_Grabpack_PressureHand_Build.wav")
@@ -34,19 +34,19 @@ func _get_particles() -> Array:
 
 func _process(delta: float) -> void:
 	hand_grab.enabled = Grabpack.right_hand.current_hand_node.name == "PressureHand"
-	
+
 	if is_charging:
 		charge += delta
 		charge = clamp(charge, 0.0, max_charge)
 		pressure_ui.update_charge(charge / max_charge)
-		
+
 		if charge >= max_charge and not fully_charged:
 			fully_charged = true
 			$ChargeSound.stop()
 			if stop_particles_on_full:
 				for p in _get_particles():
 					p.emitting = false
-		
+
 		if not fully_charged:
 			if not $ChargeSound.playing:
 				$ChargeSound.play()
@@ -74,7 +74,6 @@ func _on_hand_grab_let_go(hand: bool) -> void:
 
 func fire():
 	var power = charge / max_charge
-	print("Pressure blast power:", power)
 
 	if draggable:
 		draggable.push(power)

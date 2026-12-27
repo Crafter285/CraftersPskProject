@@ -78,11 +78,11 @@ func stop_gas_leak():
 func start_gas_leak():
 	emitting_gas = true
 	gas_particles.emitting = true
-	
+
 	started_emitting.emit()
 	started.play()
 	loop.play()
-	
+
 	if use_gas_zone:
 		gas_zone.enabled = true
 

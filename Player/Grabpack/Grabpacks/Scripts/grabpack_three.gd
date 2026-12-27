@@ -36,13 +36,12 @@ func _process(_delta: float) -> void:
 func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("togglewatch"):
 		if animation_player.is_playing(): return
-		
+
 		if using:
 			exit_watch()
 		else:
 			enter_watch()
 func exit_watch():
-	#item_animation.play("ExitWatch")
 	animation_player.play_backwards("enable")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Grabpack.set_movable(true)
@@ -54,11 +53,10 @@ func exit_watch():
 	using = false
 func enter_watch():
 	if cameras.size() < 1: return
-	
+
 	cameras = get_tree().get_nodes_in_group("WatchCamera")
-	#item_animation.play("EnterWatch")
 	animation_player.play("enable")
-	
+
 	Grabpack.set_movable(false)
 	camera_3d.position = cameras[current_cam].global_position
 	ui.visible = true

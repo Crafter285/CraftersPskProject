@@ -2,7 +2,6 @@ extends Area3D
 class_name GasZone
 
 @export var enabled: bool = false
-##Seconds until the gas kills the player
 @export var death_time: float = 30.0
 @export var effect_speed: float = 0.01
 
@@ -14,7 +13,6 @@ class_name GasZone
 
 var player_in_gas: bool = false
 
-#GAS SHADER VARS:
 var speed = 0.01
 var increase_speed = 0.01
 var decrease_speed = -0.1
@@ -40,7 +38,7 @@ func _process(delta):
 		layer_2.playing = false
 		layer_3.playing = false
 		current_gas_time = 0.0
-		
+
 		return
 	if awaiting_enable:
 		if enabled:
@@ -58,7 +56,6 @@ func _process(delta):
 		speed = decrease_speed
 		current_gas_time -= 10.0 * delta
 	gas_cover.visible = true
-	# Gradually increase the values over time
 	if gas_cover.material and gas_cover.material.shader:
 		var shader_material = gas_cover.material
 		var current_frequency = shader_material.get_shader_parameter("frequency")
@@ -70,15 +67,14 @@ func _process(delta):
 		var current_color_distortion_amount = shader_material.get_shader_parameter("color_distortion_amount")
 		var current_chromatic_aberration_amount = shader_material.get_shader_parameter("chromatic_aberration_amount")
 
-		# Increase each parameter slowly
 		shader_material.set_shader_parameter("frequency", current_frequency + speed * delta)
-		shader_material.set_shader_parameter("amplitude", current_amplitude + speed * 0.1 * delta)  # A smaller increase for amplitude
+		shader_material.set_shader_parameter("amplitude", current_amplitude + speed * 0.1 * delta)
 		shader_material.set_shader_parameter("radial_frequency", current_radial_frequency + speed * delta)
-		shader_material.set_shader_parameter("radial_amount", current_radial_amount + speed * 0.05 * delta)  # Slightly smaller increase
+		shader_material.set_shader_parameter("radial_amount", current_radial_amount + speed * 0.05 * delta)
 		shader_material.set_shader_parameter("rotation_frequency", current_rotation_frequency + speed * delta)
-		shader_material.set_shader_parameter("rotation_amount", current_rotation_amount + speed * 0.02 * delta)  # Smaller increase
-		shader_material.set_shader_parameter("color_distortion_amount", current_color_distortion_amount + (speed if death_time-current_gas_time > 1.0 else speed*200.0 ) * 0.01 * delta)  # Very subtle increase
-		shader_material.set_shader_parameter("chromatic_aberration_amount", current_chromatic_aberration_amount + speed * 0.01 * delta)  # Subtle increase
+		shader_material.set_shader_parameter("rotation_amount", current_rotation_amount + speed * 0.02 * delta)
+		shader_material.set_shader_parameter("color_distortion_amount", current_color_distortion_amount + (speed if death_time-current_gas_time > 1.0 else speed*200.0 ) * 0.01 * delta)
+		shader_material.set_shader_parameter("chromatic_aberration_amount", current_chromatic_aberration_amount + speed * 0.01 * delta)
 		current_increase += speed * delta
 		current_gas_time += 1.0 * delta
 		if current_gas_time > death_time:

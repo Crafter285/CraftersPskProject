@@ -30,20 +30,20 @@ func _ready() -> void:
 func add_to_inventory_extra(_unused: bool = false):
 	if use_hand_grab: use_hand_grab.release_grabbed()
 	add_to_inventory()
-	
+
 	await get_tree().process_frame
 	if root_item_node: root_item_node.queue_free()
 func add_to_inventory():
 	if added: return
 	var list: String = tabs.keys()[item_type]
 	var item_array: Array = Inventory.get(str("items_", list))
-	
+
 	if item_has_description:
 		item_array.append([item_name, item_image, item_description])
 	else:
 		item_array.append([item_name, item_image])
-	
+
 	if play_collect_sound:
 		Grabpack.player.sound_manager.collect()
-	
+
 	added = true

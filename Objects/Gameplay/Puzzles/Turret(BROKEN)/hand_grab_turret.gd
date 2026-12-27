@@ -54,7 +54,7 @@ func _enter_tree():
 		new_collision.name = "CollisionShape3D"
 		add_child(new_collision)
 		new_collision.owner = get_tree().edited_scene_root
-		
+
 		var new_marker: Marker3D = Marker3D.new()
 		new_marker.name = "HandPositionMarker"
 		add_child(new_marker)

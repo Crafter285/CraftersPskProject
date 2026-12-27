@@ -12,28 +12,28 @@ func toggle_flashlight():
 func step():
 	var folder_path: String = str("res://Player/Sound/Movement/", current_soundpack, "/")
 	var sound_name: String = ""
-	
+
 	if player.is_squeezing:
 		sound_name = str("walk",randi_range(1, 6))
 	elif player.is_sprinting:
 		sound_name = str("run",randi_range(1, 6))
 	else:
 		sound_name = str("walk",randi_range(1, 6))
-	
+
 	var file_name = str(sound_name, ".wav")
 	var file_path = str(folder_path, file_name)
 	var stream = ResourceLoader.load(file_path) as AudioStream
 	play_sound(stream)
-	
+
 	sound.emit(sound_name)
 func sidlestep():
 	var s_path: String = str("sidelStep", randi_range(1, 3))
 	get_node(s_path).play()
 func collect():
 	var sound_node: String = "none"
-	
+
 	sound_node = "collect"
-	
+
 	get_node(sound_node).play()
 
 func land():
@@ -53,34 +53,33 @@ func crouch(type: bool):
 	play_sound(stream)
 func launch_hand():
 	var sound_node: String = "none"
-	
+
 	sound_node = str("launch", randi_range(1, 3))
-	
+
 	get_node(sound_node).play()
 	sound.emit("grabpack")
 func retract_hand():
 	var sound_node: String = "none"
-	
+
 	sound_node = str("retract", randi_range(1, 3))
-	
+
 	get_node(sound_node).play()
 func switch_hand(type: bool = false):
 	var sound_path: String = "none"
-	
+
 	if type: sound_path = "switchhand2"
 	else: sound_path = "switchhand"
-	
+
 	var sound_node: AudioStreamPlayer = get_node(sound_path)
 	sound_node.play()
 	if type: sound_node.seek(0.37)
-	#sound.seek(0.45)
 func cable_sound(hand: bool, play: bool):
 	var sound_node: String = "none"
 	if not hand:
 		sound_node = "cableloopleft"
 	else:
 		sound_node = "cableloopright"
-	
+
 	if play:
 		get_node(sound_node).play()
 	else:

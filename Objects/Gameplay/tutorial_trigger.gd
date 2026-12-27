@@ -1,5 +1,4 @@
 extends Node
-##Shows a tutorial message when the parent node emits a specified signal.
 class_name TutorialTrigger
 
 @export var signal_name: String = "triggered"

@@ -37,7 +37,7 @@ func _get_property_list() -> Array[Dictionary]:
 				"hint_string": ",".join(signal_names),
 				"usage": PROPERTY_USAGE_DEFAULT
 			})
-			
+
 			props.append({
 				"name": "disable_signal",
 				"type": TYPE_STRING,
@@ -45,5 +45,5 @@ func _get_property_list() -> Array[Dictionary]:
 				"hint_string": ",".join(signal_names),
 				"usage": PROPERTY_USAGE_DEFAULT
 			})
-	
+
 	return props

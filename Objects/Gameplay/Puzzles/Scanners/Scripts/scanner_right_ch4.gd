@@ -7,16 +7,13 @@ extends StaticBody3D
 @onready var screen = $SM_HandScanner_NoWire
 @onready var omni_light_3d: OmniLight3D = $OmniLight3D
 
-#Sounds:
 @onready var scanning = $Scanning
 @onready var scan_complete = $ScanComplete
 @onready var fail = $Fail
 
 @export var powered: bool = true
 @export var scan_time: float = 2.5
-##The name of the hand required for this scanner. This is the name of the hands root node.
 @export var required_hand: String = "RedHand"
-##The color of the visuals on the scanner. There is no editor preview for this.
 @export var scanner_color: Color = "fc0000"
 @export var link_to_scanner: StaticBody3D
 
@@ -76,7 +73,6 @@ func set_state(state: int):
 		screen_animation.play("verified")
 		screen_material.emission_texture = T_VERIFIED_TEXT
 		omni_light_3d.light_color = Color.GREEN
-		#screen_material.albedo_color = Color.LAWN_GREEN
 		scanning.Out()
 		scan_complete.play()
 	else:

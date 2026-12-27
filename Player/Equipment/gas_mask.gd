@@ -31,7 +31,7 @@ func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("mask"):
 		if animation_player.is_playing(): return
 		if not Grabpack.player.gasmask_toggleable: return
-		
+
 		if not equipped: equip_mask()
 		else: unequip_mask()
 

@@ -11,7 +11,7 @@ func _on_hand_grab_pulled(hand: bool) -> void:
 	hand_grab.enabled = false
 	animation_player.play("pullout")
 	pull_sound.play()
-	
+
 	await Game.delay(0.5)
-	
+
 	hand_grab.release_grabbed()

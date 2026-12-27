@@ -8,9 +8,9 @@ shader_type canvas_item;
 
 #define TWO_PI 6.28318530718
 
-uniform vec4 primary_color: source_color = vec4(1.0, 1.0, 1.0, 1.0); // Includes alpha
-uniform vec4 outline_color: source_color = vec4(0.0, 0.0, 0.0, 1.0); // Includes alpha
-uniform vec4 unfilled_color: source_color = vec4(0.443, 0.443, 0.443, 1.0); // Includes alpha
+uniform vec4 primary_color: source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform vec4 outline_color: source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform vec4 unfilled_color: source_color = vec4(0.443, 0.443, 0.443, 1.0);
 uniform float value: hint_range(0.0, 1.0, 0.01) = 1.0;
 
 uniform float smooth_ = 0.005;

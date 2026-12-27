@@ -1,5 +1,3 @@
-// NOTE: Shader automatically converted from Godot Engine 4.4.1.stable's StandardMaterial3D.
-
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
@@ -33,7 +31,6 @@ uniform vec3 uv2_offset;
 void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
 
-	// Billboard Mode: Particles
 	mat4 mat_world = mat4(
 			normalize(INV_VIEW_MATRIX[0]),
 			normalize(INV_VIEW_MATRIX[1]),
@@ -75,7 +72,6 @@ void fragment() {
 	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
 	ROUGHNESS = roughness_tex * roughness;
 
-	// Normal Map: Enabled
 	NORMAL_MAP = texture(texture_normal, base_uv).rgb;
 	NORMAL_MAP_DEPTH = normal_scale;
 

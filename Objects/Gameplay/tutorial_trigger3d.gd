@@ -1,5 +1,4 @@
 extends Area3D
-##Displays a tutorial message when the player is inside the area.
 class_name TutorialTrigger3D
 
 @export var enabled: bool = true

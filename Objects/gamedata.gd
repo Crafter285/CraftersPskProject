@@ -28,7 +28,6 @@ func remove_tutorial():
 func tooltip(tooltip_text: String):
 	hud.tooltip(tooltip_text)
 
-#LOAD SYSTEM:
 
 var _load_screen_path : String = "res://Interface/Loading/loading_screen.tscn"
 var load_screen = load(_load_screen_path)
@@ -45,11 +44,17 @@ func _load_no_screen(Scene : NodePath):
 	previous_level = get_tree().current_scene.scene_file_path
 	get_tree().change_scene_to_file(Scene)
 
-func save_game(new_checkpoint, save_title: String = "Untitled Save", save_image: Texture2D = preload("res://Interface/Inventory/ItemIcons/T_GreenHand_Inventory.png")):
+
+const DEFAULT_SAVE_ICON = preload("res://Interface/Inventory/ItemIcons/T_GreenHand_Inventory.png")
+var first_scene: String = "res://Level/test_map.tscn"
+
+func save_game(new_checkpoint, save_title: String = "Untitled Save", save_image: Texture2D = null, load_scene_path: String = ""):
 	if new_checkpoint <= checkpoint: return
+	if save_image == null: save_image = DEFAULT_SAVE_ICON
 	if hud: hud.save()
 	checkpoint = new_checkpoint
 	saves.append([save_title, current_objective, save_image, new_checkpoint])
+	SaveSystem.game_checkpoint(new_checkpoint, save_title, save_image, load_scene_path)
 func reset_checkpoint():
 	checkpoint = 0
 func delay(time: float = 1.0):
@@ -58,24 +63,22 @@ func delay(time: float = 1.0):
 
 func load_quality_environments():
 	if not current_environment_node: return
-	
+
 	if GameSettings.get_setting("graphics_quality") == 3: current_environment_node.environment = current_environment_node.epic_environment
 	elif GameSettings.get_setting("graphics_quality") == 2: current_environment_node.environment = current_environment_node.high_environment
 	elif GameSettings.get_setting("graphics_quality") == 1: current_environment_node.environment = current_environment_node.medium_environment
 	elif GameSettings.get_setting("graphics_quality") == 0: current_environment_node.environment = current_environment_node.low_environment
-	
+
 	current_environment_node.compositor = preload("uid://cojs02qunkdeq") if GameSettings.get_setting("motion_blur") else null
 func setting_changed(setting, _value): if setting ==  "motion_blur" or setting == "graphics_quality": load_quality_environments()
 
 func load_checkpoint():
-	#ADD YOUR LOAD CHECKPOINT CODE HERE
-	#THE CODE ALREADY HERE IS ONLY FOR TESTING
-	load_scene("res://Level/test_map.tscn")
+	if not SaveSystem.load_game():
+		load_scene(first_scene)
 
 func disable_input(action_name, button):
-	var button_to_remove = button  # Left mouse button (value = 1)
+	var button_to_remove = button
 
-	# Loop through all input events associated with the action
 	for event in InputMap.action_get_events(action_name):
 		if event is InputEventMouseButton and event.button_index == button_to_remove:
 			InputMap.action_erase_event(action_name, event)
@@ -83,7 +86,7 @@ func disable_input(action_name, button):
 func enable_input(action_name, button):
 	var mouse_event := InputEventMouseButton.new()
 	mouse_event.button_index = button
-	mouse_event.pressed = true  # Required for the input to be considered valid
+	mouse_event.pressed = true
 
 	InputMap.action_add_event(action_name, mouse_event)
 
@@ -92,11 +95,10 @@ func end(black_time: float = 1.5):
 	Grabpack.player.capture_mouse(false)
 	Grabpack.set_movable(false)
 	hud.set_crosshair(false)
-	
+
 	await delay(black_time)
-	
+
 	get_tree().change_scene_to_file("res://Interface/Credits/credits.tscn")
 
-#CUSTOM DATA:
 
 var omni_charges: int = 4

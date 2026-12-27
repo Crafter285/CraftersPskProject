@@ -7,16 +7,13 @@ extends StaticBody3D
 @onready var screen = $SM_HandScanner_NoWire
 @onready var omni_light_3d: OmniLight3D = $OmniLight3D
 
-#Sounds:
 @onready var scanning = $Scanning
 @onready var scan_complete = $ScanComplete
 @onready var fail = $Fail
 
 @export var powered: bool = true
 @export var scan_time: float = 2.5
-##The name of the hand required for this scanner. This is the name of the hands root node.
 var required_hand: String = "OmniHand"
-##The color of the visuals on the scanner. There is no editor preview for this.
 var scanner_color: Color = "fc0000"
 
 var text_material: StandardMaterial3D = null

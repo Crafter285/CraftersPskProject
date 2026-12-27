@@ -1,6 +1,5 @@
 extends Node3D
 
-##If enabled, the jump pad will appear lit up, and will be able to be used by the players purple hand.
 @export var powered: bool = true
 @export var speed: float = 20.0
 
@@ -25,7 +24,7 @@ func _ready():
 func _process(delta: float) -> void:
 	if using:
 		Grabpack.player.position = Grabpack.player.position.move_toward(global_position, speed*delta)
-		
+
 		dash_timer += 1.0*delta
 		if dash_timer > 0.1:
 			Grabpack.player.camera.fov += 1
@@ -41,7 +40,7 @@ func _process(delta: float) -> void:
 
 func set_power(power: bool):
 	var material: ORMMaterial3D = sm_jump_pad.get_surface_override_material(0)
-	
+
 	if not power:
 		material.next_pass = null
 	else:
@@ -56,7 +55,6 @@ func area_entered(area):
 		jumped_3.play()
 		dash_started.emit()
 		using = true
-		#Grabpack.right_specific_rotation_axis("x", global_rotation.x-1.5)
 
 func let_go(_hand: bool) -> void:
 	if using:

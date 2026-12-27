@@ -45,8 +45,8 @@ func _update_image() -> void:
 
 	var trophy_name = TrophyType.keys()[Trophy_Type]
 
-	var script_path = get_script().resource_path.get_base_dir()  # Gets "Trophy/Scripts"
-	var trophy_folder = script_path.get_base_dir()  # Goes up to "Trophy"
+	var script_path = get_script().resource_path.get_base_dir()
+	var trophy_folder = script_path.get_base_dir()
 	var image_path = trophy_folder + "/Images/" + trophy_name + ".webp"
 
 	var texture = load(image_path)
@@ -67,7 +67,7 @@ func _update_model() -> void:
 		return
 
 	var models_node = get_node("Models")
-	
+
 	for child in models_node.get_children():
 		if child is Node3D:
 			child.hide()

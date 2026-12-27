@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 			if stop_particles_on_full:
 				for p in _get_particles():
 					p.emitting = false
-		
+
 		if not fully_charged:
 			if not $ChargeSound.playing:
 				$ChargeSound.play()

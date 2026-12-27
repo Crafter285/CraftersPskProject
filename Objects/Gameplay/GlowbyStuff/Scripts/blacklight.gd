@@ -33,7 +33,7 @@ func _process(_delta: float) -> void:
 	if image != _last_image:
 		_update_materials()
 		_last_image = image
-	
+
 	if mesh_scale != _last_scale:
 		_update_scale()
 		_last_scale = mesh_scale

@@ -1,5 +1,4 @@
 extends Node
-##Shows a tooltip popup when the parent node emits a specified signal.
 class_name TooltipTrigger
 
 @export var signal_name: String = "triggered"

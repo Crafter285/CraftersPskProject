@@ -1,5 +1,4 @@
 extends Area3D
-##Detects when a flare enters the area.
 class_name FlareDetector
 
 signal flare_entered

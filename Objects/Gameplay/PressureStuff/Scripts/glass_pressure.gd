@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 	if Charge_Amount > 0.50:
 		$Glass/MeshInstance3D.hide()
 		$Glass/MeshInstance3D2.show()
-	
+
 	if Charge_Amount > 0.75:
 		$Glass/MeshInstance3D2.hide()
 		$Glass/MeshInstance3D3.show()

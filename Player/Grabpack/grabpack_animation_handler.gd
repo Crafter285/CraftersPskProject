@@ -7,7 +7,6 @@ extends Node
 @onready var animation_player: AnimationPlayer = $"../Pack/GrabpackAnimation"
 var tree: AnimationNodeBlendTree
 
-#GRABPACKANIMATION:
 var is_walking = false
 var is_falling = false
 var is_left_fire: bool = false
@@ -25,30 +24,30 @@ func _physics_process(delta: float) -> void:
 
 func handle_grabpack_animation(delta):
 	var speed: float = player.velocity.length()
-	
+
 	animation_tree.set("parameters/WalkBlend/blend_amount", lerp(animation_tree.get("parameters/WalkBlend/blend_amount"), 1.0 if player.walk_vel != Vector3.ZERO else 0.0, 5.0*delta))
 	animation_tree.set("parameters/WalkSpeed/scale", clamp(speed/2.25, 0.05, 2.0))
 	animation_tree.set("parameters/FB_Tilt/add_amount", lerp(animation_tree.get("parameters/FB_Tilt/add_amount"), -player.move_dir.y, 6.0*delta))
 	animation_tree.set("parameters/LR_Tilt/add_amount", lerp(animation_tree.get("parameters/LR_Tilt/add_amount"), player.move_dir.x, 6.0*delta))
 	animation_tree.set("parameters/WalkType/blend_amount", 1.0 if is_sidel_animation else 0.0)
-	
+
 	if player.move_dir != Vector2.ZERO and not is_walking: is_walking = true
 	elif player.move_dir == Vector2.ZERO and is_walking:
 		animation_tree.set("parameters/WalkStop/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		is_walking = false
-	
-	if not player.is_on_floor() and not is_falling: 
+
+	if not player.is_on_floor() and not is_falling:
 		if player.jump_vel != Vector3.ZERO: animation_tree.set("parameters/Jump/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		is_falling = true
 	elif player.is_on_floor() and is_falling:
 		animation_tree.set("parameters/Jump/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 		animation_tree.set("parameters/Land/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		is_falling = false
-	
+
 	if is_falling:
 		animation_tree.set("parameters/InAir/blend_amount", lerp(animation_tree.get("parameters/InAir/blend_amount"), 1.0, 4.0*delta))
-	
-	if player.crouched and not is_crouching: 
+
+	if player.crouched and not is_crouching:
 		animation_tree.set("parameters/Crouch/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		is_crouching = true
 	elif is_crouching and not player.crouched:

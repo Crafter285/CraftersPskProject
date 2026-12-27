@@ -25,8 +25,8 @@ func ui_sfx_play(sound : StringName, variation: int = 0) -> void:
 		elif variation == 1: forward_2.play()
 		elif variation == 2: backward.play()
 		elif variation == -1: return
-		
+
 		return
-	if hover.get_playback_position() > 0.08 or not hover.playing: 
+	if hover.get_playback_position() > 0.08 or not hover.playing:
 		hover.stop()
 		hover.play()

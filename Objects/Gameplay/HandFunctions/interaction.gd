@@ -13,11 +13,11 @@ var uses_ind: bool = false
 var ind_node: Node3D = null
 
 func _ready():
-	collision_layer &= ~1  # Disable layer 1
-	collision_mask &= ~1   # Disable mask 1
-	collision_layer |= 2  # Enable layer 1
-	collision_mask |= 2   # Enable mask 1
-	
+	collision_layer &= ~1
+	collision_mask &= ~1
+	collision_layer |= 2
+	collision_mask |= 2
+
 	if has_node("InteractionIndicator"):
 		ind_node = get_node("InteractionIndicator")
 

@@ -4,13 +4,11 @@ extends StaticBody3D
 @onready var animation = $Animation
 @onready var press_sound = $PressSound
 
-## If off there is only 2 outputs, when on 3 outputs
 @export var has_max_outputs: bool = true:
 	set(value):
 		has_max_outputs = value
 		_update_visibility()
 
-## If true, remembers which wire was active when box powers off
 @export var remember_state: bool = true
 
 enum WireSlot {Wire1 = 1, Wire2 = 2, Wire3 = 3}
@@ -18,22 +16,16 @@ enum WireSlot {Wire1 = 1, Wire2 = 2, Wire3 = 3}
 @export_group("Wire Settings")
 @export var power_on_time: float = 1.5
 @export var power_off_time: float = 0.3
-## Which wire is active when box powers on for the first time
 @export var powered_cable_slot: WireSlot = WireSlot.Wire1:
 	set(value):
 		powered_cable_slot = value
 		_check_compatibility()
 
 @export_subgroup("Input")
-## If true, skips the input wire animation (use when input wire is shared with another box output)
 @export var skip_input_animation: bool = false
-## The node that sends power (scanner, other box, etc)
 @export var input_puzzle: NodePath
-## Signal name for power on
 @export var input_on_signal: String = ""
-## Signal name for power off
 @export var input_off_signal: String = ""
-## The mesh for the incoming wire
 @export var input_wire_mesh: MeshInstance3D
 
 @export_subgroup("Wire1")
@@ -102,7 +94,6 @@ func _ready() -> void:
 
 		if input_puzzle and not input_puzzle.is_empty():
 			var node = get_node(input_puzzle)
-			print("[", name, "] input_puzzle resolved to: ", node, " | on_signal='", input_on_signal, "' off_signal='", input_off_signal, "'")
 			if input_on_signal != "":
 				if not node.is_connected(input_on_signal, _on_input_powered):
 					node.connect(input_on_signal, _on_input_powered)
@@ -110,7 +101,7 @@ func _ready() -> void:
 				if not node.is_connected(input_off_signal, _on_input_off):
 					node.connect(input_off_signal, _on_input_off)
 		else:
-			print("[", name, "] WARNING: input_puzzle NodePath is empty!")
+			push_warning("[", name, "] input_puzzle NodePath is empty!")
 
 		if not is_connected("pressed", _on_pressed):
 			pressed.connect(_on_pressed)
@@ -192,7 +183,6 @@ func _emit_wire_interrupted(slot: int):
 		3: wire3_interrupted.emit()
 
 func _on_input_powered():
-	print("[", name, "] _on_input_powered called | box_powered=", box_powered, " is_powering_on=", is_powering_on)
 	if is_powering_on or box_powered:
 		return
 	is_powering_on = true
@@ -233,8 +223,6 @@ func _on_input_off():
 	if remember_state:
 		last_slot = current_slot
 
-	# Always emit the "off" signal so any downstream box listening for it
-	# reliably disconnects, even if this slot never finished powering on.
 	if _slot_fully_powered:
 		_emit_wire_off(current_slot)
 	else:

@@ -21,7 +21,7 @@ func _ready():
 	elif ch5_model == false:
 		$PowerReceiver/PowerReceiver_MI_PowerReceiver_0.show()
 		$PowerReceiver/SM_PowerSource_A_mo_004.hide()
-	
+
 	if not enabled:
 		set_power(false)
 

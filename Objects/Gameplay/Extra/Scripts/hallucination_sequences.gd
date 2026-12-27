@@ -95,7 +95,6 @@ func body_entered(body: Node3D) -> void:
 	_running = false
 
 
-## Shared by the start and end hallucination (they were duplicated before).
 func _run_transition(player) -> void:
 	var is_start := start_Hallucination
 	var fade_in := _fade_in_time()
@@ -121,7 +120,7 @@ func _run_transition(player) -> void:
 		passed_out.emit()
 	else:
 		woke_up.emit()
-	
+
 	if has_glowby_ == true:
 		player.glowby_back_to_default = true
 		player.glowby_enable_controls = true

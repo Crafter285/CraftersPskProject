@@ -27,9 +27,9 @@ func _on_basic_interaction_player_interacted() -> void:
 		Inventory.remove_item("items_Keys", needed_keycard_name)
 		basic_interaction.queue_free()
 		insert_sound.play()
-		
+
 		used = true
-		
+
 		await animation_player.animation_finished
 		inserted.emit()
 		beep.play()

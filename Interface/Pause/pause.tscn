@@ -54,9 +54,7 @@ uniform bool clip_warp = false;
 uniform float vignette_intensity = 0.4;
 uniform float vignette_opacity : hint_range(0.0, 1.0) = 0.5;
 
-// --- BLUR ---
-uniform float blur_amount : hint_range(0.0, 5.0) = 0.0; // 0 = no blur, 5 = strong blur
-// --------------
+uniform float blur_amount : hint_range(0.0, 5.0) = 0.0;
 
 vec2 random(vec2 uv){
     uv = vec2(dot(uv, vec2(127.1,311.7)), dot(uv, vec2(269.5,183.3)));
@@ -100,13 +98,11 @@ float vignette(vec2 uv){
     return pow(vignette, vignette_intensity * vignette_opacity);
 }
 
-// --- BLUR FUNCTION ---
 vec4 apply_blur(sampler2D tex, vec2 uv, vec2 res, float amount) {
     if (amount <= 0.001) return texture(tex, uv);
     vec2 texel = 1.0 / res;
     vec4 col = vec4(0.0);
     float total = 0.0;
-    // 9-sample Gaussian blur approximation
     for (float x = -2.0; x <= 2.0; x++) {
         for (float y = -2.0; y <= 2.0; y++) {
             float weight = exp(-(x*x + y*y) / (2.0 * amount));
@@ -116,7 +112,6 @@ vec4 apply_blur(sampler2D tex, vec2 uv, vec2 res, float amount) {
     }
     return col / total;
 }
-// ----------------------
 
 void fragment()
 {
@@ -149,9 +144,7 @@ void fragment()
         text.a = 1.0;
     }
 
-    // --- APPLY BLUR HERE ---
     text = apply_blur(SCREEN_TEXTURE, text_uv, resolution, blur_amount);
-    // -----------------------
 
     float r = text.r;
     float g = text.g;

@@ -27,13 +27,13 @@ func _on_item_holdable_let_go():
 	hand_grab.update_every_frame = true
 
 func enable_gear():
-	collision_layer |= 1  # Enable layer 1
-	collision_mask |= 1   # Enable mask 1
+	collision_layer |= 1
+	collision_mask |= 1
 	freeze = false
 func disable_gear():
 	if item_holdable.holding:
-		
+
 		item_holdable.stop_hold(item_holdable.hold_hand)
-	collision_layer &= ~1  # Disable layer 1
-	collision_mask &= ~1   # Disable mask 1
+	collision_layer &= ~1
+	collision_mask &= ~1
 	freeze = true

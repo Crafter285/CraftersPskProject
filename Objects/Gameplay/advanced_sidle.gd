@@ -32,7 +32,7 @@ func _physics_process(delta) -> void:
 		if not Input.is_action_pressed("forward"):
 			Grabpack.set_movable(true)
 			look_at_target = false
-		if not look_at_target: 
+		if not look_at_target:
 			Grabpack.player.neck.rotation.z = move_toward(Grabpack.player.neck.rotation.z, 0.0, 2.0 * delta)
 			if Grabpack.player.neck.rotation.z == 0.0: entering = false
 			return
@@ -44,7 +44,7 @@ func _physics_process(delta) -> void:
 			player_rotation_target = $PathFollow3D/followHead/followHeadLook
 			entering = false
 			in_sidle = true
-	
+
 	if in_sidle:
 		var mouse_vel: Vector2 = Input.get_last_mouse_velocity()/400
 		follow_head.rotation.y -= mouse_vel.x*delta
@@ -53,12 +53,10 @@ func _physics_process(delta) -> void:
 		follow_head.rotation.x = clamp(follow_head.rotation.x, -1.5, 0.0)
 		Grabpack.player.position = Grabpack.player.position.move_toward(follow.global_position, 2.0*delta)
 		if Input.is_action_pressed("forward"):
-			#Grabpack.player.animation_manager.walk_animation.play("WalkSidel")
-			#Grabpack.player.animation_manager.walk_animation.speed_scale = 1.0
-			
+
 			if follow_head.rotation.y > -1.6: follow.progress += 0.6*delta
 			else: follow.progress -= 0.6*delta
-			
+
 			if follow.progress_ratio > 0.95:
 				exit_time = 0.0
 				follow.progress -= 1.0*delta
@@ -76,7 +74,7 @@ func _physics_process(delta) -> void:
 				exiting = true
 		else:
 			Grabpack.player.animation_manager.animation_tree.set("parameters/WalkBlend/blend_amount", 0.0)
-	
+
 	if exiting:
 		if not Input.is_action_pressed("forward"):
 			exiting = false
@@ -95,13 +93,13 @@ func _physics_process(delta) -> void:
 
 func smooth_look_at(target: Vector3, delta: float):
 	var neck = Grabpack.player.neck
-	
+
 	var current_transform = neck.global_transform
 	var target_direction = (target - current_transform.origin).normalized()
 
 	@warning_ignore("static_called_on_instance")
 	var target_basis = Basis.looking_at(target_direction, Vector3.UP)
-	
+
 	current_transform.basis = current_transform.basis.orthonormalized().slerp(target_basis, rotation_speed * delta)
 	neck.global_transform = current_transform
 	neck.scale = Vector3(0.4, 0.4, 0.4)

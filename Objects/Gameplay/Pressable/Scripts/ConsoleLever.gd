@@ -24,14 +24,12 @@ func _ready():
 		facing = true
 	elif begin_on == false:
 		facing = false
-	pass
 
 func set_has_lever(value: bool):
 	hand_grab.enabled = value
 	hinge.visible = value
 	interaction_indicator.visible = false
 	interaction_indicator.enabled = !value
-	#basic_interaction.enabled = !value
 
 func has_spare_lever():
 	return Inventory.scan_list("items_Keys", "Lever")

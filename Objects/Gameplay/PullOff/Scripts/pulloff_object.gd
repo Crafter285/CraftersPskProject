@@ -12,7 +12,6 @@ var torn = false
 var target_rotation: float = 0.0
 
 func _ready():
-	#hand_grab.connect("grabbed", Callable(grab))
 	hand_grab.connect("pulled", Callable(pull))
 	hand_grab.connect("let_go", Callable(release))
 	target_rotation = rotation_degrees.y - pull_off_point

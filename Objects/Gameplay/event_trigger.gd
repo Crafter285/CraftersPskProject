@@ -5,7 +5,6 @@ class_name EventTrigger
 var collision:CollisionShape3D
 signal triggered
 
-##If enabled, this EventTrigger can only be triggered once
 @export var disable_after_use = true
 
 var event_triggered = false

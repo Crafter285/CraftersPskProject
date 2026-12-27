@@ -17,13 +17,12 @@ func reset_objects():
 	player = get_tree().get_first_node_in_group("Player")
 	hud = get_tree().get_first_node_in_group("HUD")
 	sound_manager = get_tree().get_first_node_in_group("SoundManager")
-	
+
 	left_hand = get_tree().get_first_node_in_group("LeftHand")
 	right_hand = get_tree().get_first_node_in_group("RightHand")
-	
+
 	item_raycast = get_tree().get_first_node_in_group("ItemRaycast")
 
-#Movement Functions
 func player_jump(height: float):
 	player.external_jump(height)
 func set_movable(value: bool):
@@ -71,7 +70,6 @@ func dispower_wire(power_specific_hand: bool = false, specific_hand: bool = true
 		else:
 			wireL.next_pass = null
 
-#MASK
 func equip_gasmask(give_to_player: bool = false, give_to_player_type: int = 0):
 	if give_to_player:
 		player.gasmask = true
@@ -102,7 +100,6 @@ func await_equip_mask():
 	else:
 		if hud.gas_mask.equipped: return
 		equip_gasmask()
-#HAND POSITION FUNCTIONS
 func left_position(new_position: Vector3):
 	left_hand.hand_grab_point = new_position
 	left_hand.hand_changed_point = true
@@ -134,12 +131,12 @@ func left_seek(time: float):
 	left_hand.animation_player.seek(time)
 func left_wire_custom(first: bool = false, last: bool = false, look_at: Vector3 = Vector3.ZERO, pos: Vector3 = Vector3.ZERO):
 	var new_special_wire = preload("res://Player/Grabpack/Wire/wire_segment_special.tscn").instantiate()
-	
+
 	new_special_wire.first = first
 	new_special_wire.last = last
 	new_special_wire.look_to = look_at
 	new_special_wire.static_pos = pos
-	
+
 	left_hand.left_wire_special.add_child(new_special_wire)
 
 func right_position(new_position: Vector3):
@@ -177,13 +174,13 @@ func right_enable():
 	right_hand.enable_hand()
 func right_wire_custom(first: bool = false, last: bool = false, look_at: Vector3 = Vector3.ZERO, pos: Vector3 = Vector3.ZERO):
 	var new_special_wire = preload("res://Player/Grabpack/Wire/wire_segment_special.tscn").instantiate()
-	
+
 	new_special_wire.first = first
 	new_special_wire.last = last
 	new_special_wire.look_to = look_at
 	new_special_wire.static_pos = pos
 	new_special_wire.for_hand = true
-	
+
 	right_hand.right_wire_special.add_child(new_special_wire)
 func hand_check_for_use_as(hand_name: String):
 	if right_hand.current_hand_node:
@@ -205,7 +202,7 @@ func add_hand(hand_scene: PackedScene, hand_idx: int = -1):
 			inventory_icon = inventory_item_icon.icon
 			if inventory_item_icon.has_description:
 				description = inventory_item_icon.description
-		
+
 		var item_array: Array = [hand_instance.name, inventory_icon]
 		if description:
 			item_array.append(description)
@@ -227,7 +224,7 @@ func remove_hand(hand_name: String, replace_with_none: bool = true, auto_fix_han
 	else:
 		right_hand.hands.remove_at(hand_idx)
 	Inventory.remove_item("items_Equipment", hand_name)
-	
+
 	if right_hand.current_hand == hand_idx and auto_fix_hand:
 		if replace_with_none:
 			right_hand.set_hand(hand_idx)
@@ -235,17 +232,17 @@ func remove_hand(hand_name: String, replace_with_none: bool = true, auto_fix_han
 			right_hand.set_hand(hand_idx-1)
 func remove_hand_index(hand_idx: int, replace_with_none: bool = true, auto_fix_hand: bool = true):
 	var hand_name: String = ""
-	
+
 	var hand_instance = right_hand.hands[hand_idx].instantiate()
 	hand_name = hand_instance.name
 	hand_instance.queue_free()
-	
+
 	if replace_with_none:
 		right_hand.hands[hand_idx] = preload("res://Player/Grabpack/Hands/none.tscn")
 	else:
 		right_hand.hands.remove_at(hand_idx)
 	Inventory.remove_item("items_Equipment", hand_name)
-	
+
 	if right_hand.current_hand == hand_idx and auto_fix_hand:
 		if replace_with_none:
 			right_hand.set_hand(hand_idx)

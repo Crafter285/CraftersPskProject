@@ -31,7 +31,7 @@ func handle_wrap():
 			object = origin_node
 		next_node.wrap_object = object
 		next_node.wrap_offset = next_node.wrap_object.global_position - collide_point
-		
+
 		active = false
 		timer.start(0.1)
 

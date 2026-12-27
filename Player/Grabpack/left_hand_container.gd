@@ -73,12 +73,12 @@ func _physics_process(delta: float) -> void:
 			if position == hand_grab_point:
 				hand_reached_point = true
 				hand_travelling = false
-				
+
 				if not pulling:
 					sound_manager.cable_sound(false, false)
 				if quick_retract:
 					timer.start()
-				
+
 				if hand_changed_point or not direction_cast.is_colliding(): return
 				play_animation("straight")
 				var target_normal = direction_cast.get_collision_normal()
@@ -102,13 +102,13 @@ func _physics_process(delta: float) -> void:
 				hand_reached_point = false
 			else:
 				position = hand_grab_point
-		
+
 		if hand_retracting:
 			var next_point
 			if not left_wire_special.get_child_count() > 0:
 				next_point = wire_container.get_retract_path()
 			else:
-				if not left_wire_special.retract_paused: 
+				if not left_wire_special.retract_paused:
 					next_point = left_wire_special.get_last_point().position
 					if not left_wire_special.get_child_count() > 1:
 						next_point = hand_fake.global_position
@@ -120,7 +120,7 @@ func _physics_process(delta: float) -> void:
 				if position.distance_to(next_point) > 0.1:
 					look_at(next_point, Vector3.DOWN)
 					rotation.x += 3.0
-			
+
 			if position.distance_to(hand_fake.global_position) < 0.2:
 				animation.hand_used(false, 1.0)
 				play_animation("retract")
@@ -156,16 +156,16 @@ func launch_hand():
 		hand_grab_point = air_grab_point.global_position
 		hand_normal = Vector3.ZERO
 	wire_container.start_wire()
-	
+
 	animation.hand_used(false, 0.0)
-	
+
 	play_animation("fire")
 	sound_manager.launch_hand()
 	sound_manager.cable_sound(false, true)
 	hand_attached = false
 	hand_travelling = true
 	wire_wrap = true
-	
+
 	position = hand_fake.global_position
 	left_auto_correct.position = hand_grab_point
 	await get_tree().create_timer(0.2).timeout
@@ -182,8 +182,7 @@ func retract_hand():
 	hand_reached_point = false
 	hand_retracting = true
 	quick_retract = true
-	
-	#hand_motions_animation.play("retract")
+
 	sound_manager.cable_sound(false, true)
 
 func play_animation(anim_name: String):

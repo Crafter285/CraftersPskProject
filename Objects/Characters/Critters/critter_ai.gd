@@ -34,7 +34,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	chase_process(delta)
 	move_and_slide()
-	
+
 	if position.y < despawn_y: queue_free()
 
 func move_ai(delta):
@@ -42,21 +42,21 @@ func move_ai(delta):
 	var next_location = nav_agent.get_next_path_position()
 	var fake_vel = (next_location - current_location).normalized() * speed
 	var forward_direction = (next_location - current_location).normalized()
-	
+
 	zigzag_timer += delta
-	
-	var up = Vector3.UP  # Assuming Y-up world
+
+	var up = Vector3.UP
 	var right_direction = forward_direction.cross(up).normalized()
-	
+
 	var zigzag_offset = right_direction * sin(zigzag_timer * zigzag_frequency * TAU) * zigzag_amplitude
-	
+
 	var combined_direction = (forward_direction + zigzag_offset).normalized()
 	velocity = combined_direction * speed
-	
+
 	prev_look = lerp(prev_look, global_transform.origin + fake_vel, LERP_SPEED * delta)
 	if not global_position.is_equal_approx(prev_look):
 		look_at(prev_look)
-	
+
 	var zigzag_phase = sin(zigzag_timer * zigzag_frequency * TAU)
 	handle_animation(zigzag_phase)
 
@@ -67,7 +67,7 @@ func move_forward(delta):
 
 	prev_look = lerp(prev_look, global_transform.origin + velocity, LERP_SPEED * delta)
 	if not global_position.is_equal_approx(prev_look): look_at(prev_look)
-	
+
 	velocity = new_velocity
 
 func handle_animation(offset: float):
@@ -109,7 +109,7 @@ func chase_process(delta: float) -> void:
 		animation_handler.play("Lunge")
 		play_stream(lunge_sounds[randi_range(0, lunge_sounds.size()-1)])
 		await get_tree().create_timer(0.2).timeout
-		
+
 		play_stream(lunge_roars[randi_range(0, lunge_roars.size()-1)])
 		velocity.y = 2.0
 		position.y += 0.05
@@ -118,7 +118,7 @@ func chase_process(delta: float) -> void:
 		velocity.y = y_vel
 		in_air = true
 		return
-	
+
 	nav_agent.target_position = Grabpack.player.global_position
 	if zigzag:
 		speed = ground_speed

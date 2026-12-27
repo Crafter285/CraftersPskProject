@@ -21,7 +21,7 @@ func _on_hand_signal_connector_hand_used():
 		fail.play()
 		return
 	animation_player.play("shoot")
-	
+
 	var new_flare = FLARE.instantiate()
 	get_tree().get_root().add_child(new_flare)
 	new_flare.global_position = spawn.global_position

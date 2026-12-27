@@ -23,9 +23,9 @@ func prompt(title: String, subtitle: String):
 	prompt_name.text = title
 	sub_prompt.text = subtitle
 	animation.play("fadein")
-	
+
 	var result: bool = await prompt_result
-	
+
 	return result
 
 func remove():

@@ -8,7 +8,6 @@ var sfx:AudioStreamPlayer3D
 
 @export var play_break_sound = true
 @export var object: RigidBody3D = null
-#@export var break_particles = false
 
 @onready var area_3d = $Area3D
 @onready var audio_crash = $AudioStreamPlayer3D

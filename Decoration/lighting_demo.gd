@@ -32,4 +32,3 @@ func _on_event_trigger_triggered() -> void:
 	wither_cutseen.queue_free()
 	gate_3.opengate()
 	wither.set_state(3)
-	

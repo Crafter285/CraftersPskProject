@@ -35,10 +35,9 @@ var grabpack_usable: bool = false
 var wire_powered: bool = false
 
 func _ready():
-	# Reset grabpack
 	if has_node("Pack/GrabpackOne"):
 		$Pack/GrabpackOne.queue_free()
-	
+
 	Inventory.items_Equipment = []
 	for i in player.enabled_hands.size():
 		var hand_instance = player.enabled_hands[i].instantiate()
@@ -54,9 +53,9 @@ func _ready():
 			Inventory.items_Equipment.append([hand_instance.name, inventory_icon])
 			if description:
 				Inventory.items_Equipment[i].append(description)
-		
+
 		hand_instance.queue_free()
-	
+
 	queue_grabpack(player.starting_grabpack)
 	set_queued_grabpack()
 	await get_tree().create_timer(0.1).timeout
@@ -65,9 +64,8 @@ func _ready():
 	update_grabpack_visibility(true)
 	grabpack_lowered = true
 	Grabpack.raise_grabpack()
-	
+
 	if player.start_lowered:
-		#item_animation.play("StartLowered")
 		grabpack_lowered = true
 
 func _process(delta: float) -> void:
@@ -86,10 +84,10 @@ func _physics_process(_delta: float) -> void:
 func switch_grabpack(grabpack_index: int):
 	if grabpack_index == current_grabpack:
 		return
-	
+
 	grabpack_queue = grabpack_index
 	queue_grabpack(grabpack_index)
-	
+
 	lower_grabpack()
 	await Game.delay(0.5)
 	set_queued_grabpack()
@@ -100,11 +98,11 @@ func switch_grabpack(grabpack_index: int):
 func set_grabpack2(grabpack_index: int):
 	if grabpack_index == current_grabpack:
 		return
-		
+
 	_reset_attachments()
 	grabpack_queue = grabpack_index
 	queue_grabpack(grabpack_index)
-	
+
 	await Game.delay(0.5)
 	set_queued_grabpack()
 	update_grabpack_data(); update_grabpack_visibility(true)
@@ -126,7 +124,7 @@ func set_grabpack(grabpack_index: int):
 	grabpack_lowered = false
 func update_grabpack_data():
 	_reset_attachments()
-	
+
 	pack_bone_data_node = null
 	grabpack_switchable_hands = current_grabpack_node.has_node("GrabpackSwitchHands")
 	grabpack_usable = current_grabpack_node.has_node("GrabpackLaunchable")
@@ -136,7 +134,7 @@ func update_grabpack_data():
 
 	if not current_grabpack_node.has_node("GrabpackHandAttachmentData"):
 		return
-	
+
 	var pack_bone_data = current_grabpack_node.get_node("GrabpackHandAttachmentData")
 	pack_bone_data_node = pack_bone_data
 	current_grabpack_skeleton_node = pack_bone_data.skeleton
@@ -194,14 +192,10 @@ func _input(_event):
 			if pack_bone_data_node and pack_bone_data_node.use_flashlight_animation:
 				if not player.flashlight:
 					current_grabpack_node.get_node("AnimationPlayer").play("flashlight_on")
-					#if not canon_right_animation.is_playing():
 					$"../Neck/Camera3D/Flashlight".visible = true
-						#canon_right_animation.play("flashlight_on")
 				else:
 					current_grabpack_node.get_node("AnimationPlayer").play("flashlight_off")
-					#if not canon_right_animation.is_playing():
 					$"../Neck/Camera3D/Flashlight".visible = false
-						#canon_right_animation.play("flashlight_off")
 				player.flashlight = !player.flashlight
 				sound_manager.toggle_flashlight()
 

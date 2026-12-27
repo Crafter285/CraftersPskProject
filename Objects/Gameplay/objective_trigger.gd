@@ -1,5 +1,4 @@
 extends Node
-##Updates the players objective when the parent node emits a specified signal.
 class_name ObjectiveTrigger
 
 @export var signal_name: String = "triggered"

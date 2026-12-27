@@ -1,9 +1,7 @@
 @tool
 extends StaticBody3D
 
-##The color of the VHS Player
 @export var tv_color: Color = "ffffff"
-##The video file this tv plays.
 @export var video: VideoStream
 
 @onready var sm_vhs_tape = $SM_TV_Main

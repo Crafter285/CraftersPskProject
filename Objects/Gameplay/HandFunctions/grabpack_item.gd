@@ -21,7 +21,7 @@ func collect():
 	if play_collect_sound:
 		Grabpack.player.sound_manager.collect()
 	Grabpack.switch_grabpack(grabpack_number)
-	
+
 	queue_free()
 
 func _on_hand_grab_let_go(_hand):

@@ -1,5 +1,4 @@
 extends Node
-##Emits a signal when all levers are pulled down and when one is pulled up after all being pulled down.
 class_name LeverLinker
 
 @export var levers: Array[StaticBody3D]

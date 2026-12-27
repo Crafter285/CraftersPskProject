@@ -7,7 +7,6 @@ extends StaticBody3D
 @onready var screen = $SM_HandScanner_NoWire
 @onready var omni_light_3d: OmniLight3D = $OmniLight3D
 
-#Sounds:
 @onready var scanning = $Scanning
 @onready var scan_complete = $ScanComplete
 @onready var fail = $Fail
@@ -68,7 +67,6 @@ func set_state(state: int):
 		text_animation.play("verified_loop")
 		text_material.emission_texture = T_VERIFIED
 		screen_animation.play("verified")
-		#screen_material.albedo_color = Color.LAWN_GREEN
 		screen_material.emission_texture = T_VERIFIED_TEXT
 		scanning.Out()
 		scan_complete.play()
@@ -97,7 +95,7 @@ func start_scan(hand):
 	scan_hand = hand
 	if link_to_scanner and not link_to_scanner.is_start:
 		is_ready = true
-		if not link_to_scanner.is_ready: 
+		if not link_to_scanner.is_ready:
 			return
 		else:
 			is_start = true

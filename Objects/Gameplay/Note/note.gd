@@ -15,7 +15,7 @@ func collect():
 	inventory_item.add_to_inventory()
 	Inventory.notes_data.append(note_message)
 	hand_grab.release_grabbed()
-	
+
 	queue_free()
 
 func grabbed(_hand: bool):

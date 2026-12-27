@@ -19,20 +19,16 @@ void fragment() {
         ALPHA = 0.0;
     }
 
-    // Sample and decode normal map
     vec3 normal_map = texture(normal_texture, UV).rgb;
     normal_map = normal_map * 2.0 - 1.0;
 
-    // Create TBN matrix
     vec3 n = normalize(NORMAL);
     vec3 t = normalize(TANGENT.xyz);
     vec3 b = cross(n, t) * TANGENT.z;
     mat3 tbn = mat3(t, b, n);
 
-    // Transform normal from tangent to world space
     NORMAL = normalize(tbn * normal_map);
 
-    // ORM map: R=AO, G=Roughness, B=Metallic
     vec3 orm = texture(orm_texture, UV).rgb;
     AO = orm.r;
     ROUGHNESS = orm.g;

@@ -28,8 +28,7 @@ func fix_rotations():
 	var track: int
 	for i in range(animation.get_track_count() - 1, -1, -1):
 		if str(animation.track_get_path(i)) == track_name: track = i
-	print(track)
-	
+
 	for i in animation.track_get_key_count(track):
 		var key_value: Vector3 = animation.track_get_key_value(track, i)
 		if animation.track_get_key_value(track, i).y < deg_to_rad(y_default-200.0):
@@ -40,28 +39,7 @@ func fix_rotations():
 			key_value.z += deg_to_rad(360.0)
 		elif animation.track_get_key_value(track, i).z > deg_to_rad(z_default+200.0):
 			key_value.z -= deg_to_rad(360.0)
-		print(key_value)
 		animation.track_set_key_value(track, i, key_value)
-	#var key_count = animation.track_get_key_count(track_index)
-#
-	#for i in range(1, key_count):
-		#var rot: Vector3 = animation.track_get_key_value(track_index, i)
-		#var fixed_rot = rot
-#
-		#for axis in ["x", "y", "z"]:
-			#var diff = rad2deg(fixed_rot[axis]) - rad2deg(prev_rot[axis])
-#
-			## Detect wrap-around (e.g. jump from -179° to 179°)
-			#if diff > threshold_degrees:
-				#fixed_rot[axis] -= deg2rad(360.0)
-			#elif diff < -threshold_degrees:
-				#fixed_rot[axis] += deg2rad(360.0)
-#
-		#if fixed_rot != rot:
-			#animation.track_set_key_value(track_index, i, fixed_rot)
-			#print("    🔧 Fixed keyframe", i, ":", rot, "→", fixed_rot)
-#
-		#prev_rot = fixed_rot
 
 	print("✅ Rotation cleanup complete!")
 func fix_positions():
@@ -77,32 +55,10 @@ func fix_positions():
 	var track: int
 	for i in range(animation.get_track_count() - 1, -1, -1):
 		if str(animation.track_get_path(i)) == animation_track: track = i
-	print(track)
-	
+
 	for i in animation.track_get_key_count(track):
 		var key_value: Vector3 = animation.track_get_key_value(track, i)
 		key_value+=position_offset
-		print(key_value)
 		animation.track_set_key_value(track, i, key_value)
-	#var key_count = animation.track_get_key_count(track_index)
-#
-	#for i in range(1, key_count):
-		#var rot: Vector3 = animation.track_get_key_value(track_index, i)
-		#var fixed_rot = rot
-#
-		#for axis in ["x", "y", "z"]:
-			#var diff = rad2deg(fixed_rot[axis]) - rad2deg(prev_rot[axis])
-#
-			## Detect wrap-around (e.g. jump from -179° to 179°)
-			#if diff > threshold_degrees:
-				#fixed_rot[axis] -= deg2rad(360.0)
-			#elif diff < -threshold_degrees:
-				#fixed_rot[axis] += deg2rad(360.0)
-#
-		#if fixed_rot != rot:
-			#animation.track_set_key_value(track_index, i, fixed_rot)
-			#print("    🔧 Fixed keyframe", i, ":", rot, "→", fixed_rot)
-#
-		#prev_rot = fixed_rot
 
 	print("✅ Rotation cleanup complete!")

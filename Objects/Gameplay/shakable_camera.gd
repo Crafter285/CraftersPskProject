@@ -18,7 +18,7 @@ func shake_camera(strength: float = 30.0, shake_time: float = 5.0):
 func _process(delta):
 	if shake_strength > 0:
 		shake_strength = lerpf(shake_strength, 0, shakeFade * delta)
-		
+
 		var offset = randomOffset()
 		h_offset = offset.x
 		v_offset = offset.y

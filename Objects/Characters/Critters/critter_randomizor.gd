@@ -9,6 +9,6 @@ func _ready() -> void:
 	var new_critter = critter_anim_scenes[new_critter_id].instantiate()
 	get_parent().add_child(new_critter)
 	get_parent().animation_handler = new_critter
-	
+
 	if editor_critter_model: editor_critter_model.queue_free()
 	queue_free()

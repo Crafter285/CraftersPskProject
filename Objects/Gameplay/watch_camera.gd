@@ -20,7 +20,7 @@ func _ready() -> void:
 func open_obstacle():
 	if not openned:
 		if global_position.distance_to(Grabpack.player.global_position) < proximity_distance or not proximity:
-			
+
 			emit_signal("obstacle_openned")
 			if play_puzzle_complete_sound:
 				if complete_sound == 0:

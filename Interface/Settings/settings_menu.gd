@@ -22,7 +22,6 @@ func _ready():
 
 func toggle():
 	if visible:
-		#$section/Tabs/SettingsManager.apply()
 		if current_tab:
 			current_tab.queue_free()
 			current_tab = null

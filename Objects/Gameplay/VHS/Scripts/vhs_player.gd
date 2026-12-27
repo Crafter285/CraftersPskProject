@@ -1,11 +1,8 @@
 @tool
 extends StaticBody3D
 
-##The color of the VHS Player
 @export var player_color: Color = "ffffff"
-##The name of the VHS tape that is required for this player.
 @export var vhs_name: String = "none"
-##The tv this VHS player connects to.
 @export var tv: StaticBody3D
 
 @onready var sm_vhs_player = $SM_VHS_Player
@@ -43,7 +40,7 @@ func _on_interaction_player_interacted():
 			insert.play()
 			sm_vhs_tape.visible = true
 			emit_signal("tape_inserted")
-			
+
 			used = true
 
 func _on_animation_player_animation_finished(anim_name):

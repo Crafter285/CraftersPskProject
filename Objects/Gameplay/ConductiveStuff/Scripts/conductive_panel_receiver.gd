@@ -1,6 +1,5 @@
 extends Node3D
 
-##if true then it loses power after 15 seconds
 @export var Loses_Power: bool = true
 
 @onready var omni_light_3d = $OmniLight3D

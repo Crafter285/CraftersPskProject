@@ -75,7 +75,7 @@ func collect():
 		if play_collect_sound:
 			Grabpack.player.sound_manager.collect()
 		if hand_index < 0: Grabpack.add_hand(hand_scene)
-		else: 
+		else:
 			if replace_hand_at_index: Grabpack.remove_hand_index(hand_index, false, false)
 			Grabpack.add_hand(hand_scene, hand_index)
 		hand_collected.emit()

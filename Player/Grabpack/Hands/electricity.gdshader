@@ -7,7 +7,6 @@ uniform sampler2D lightningNoise2;
 uniform vec3 tint : source_color;
 uniform float effect_speed = 0.2;
 
-// vertex uniforms
 uniform float distortionVertex : hint_range(0.0, 0.3, 0.005) = 0.03;
 uniform float speedVertex : hint_range(0.0, 1.0, 0.005) = 0.5;
 uniform sampler2D noiseVertex;
@@ -19,7 +18,7 @@ uniform float emission_strength = 1.0;
 void vertex()
 {
 	VERTEX += NORMAL * lightning_height;
-	
+
 	float noiseVal = (texture(noiseVertex, UV + (TIME * speedVertex)).r * 2.0) - 1.0;
 	vec3 displacement = NORMAL * noiseVal * distortionVertex;
 	VERTEX += displacement;

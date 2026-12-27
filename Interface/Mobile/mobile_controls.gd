@@ -13,9 +13,8 @@ func _exit_tree() -> void:
 	enable_input("handright", MOUSE_BUTTON_RIGHT)
 
 func disable_input(action_name, button):
-	var button_to_remove = button  # Left mouse button (value = 1)
+	var button_to_remove = button
 
-	# Loop through all input events associated with the action
 	for event in InputMap.action_get_events(action_name):
 		if event is InputEventMouseButton and event.button_index == button_to_remove:
 			InputMap.action_erase_event(action_name, event)
@@ -23,7 +22,7 @@ func disable_input(action_name, button):
 func enable_input(action_name, button):
 	var mouse_event := InputEventMouseButton.new()
 	mouse_event.button_index = button
-	mouse_event.pressed = true  # Required for the input to be considered valid
+	mouse_event.pressed = true
 
 	InputMap.action_add_event(action_name, mouse_event)
 

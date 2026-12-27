@@ -31,7 +31,7 @@ func _ready():
 	connect("body_entered", Callable(body_entered))
 	connect("body_exited", Callable(body_exited))
 	time.connect("timeout", Callable(can_exit))
-	
+
 	angle1 = player_camera_angle+1.0
 	angle2 = player_camera_angle-1.0
 
@@ -41,7 +41,7 @@ func _process(delta):
 			current_look_at = current_look_at.move_toward(global_position, 3.0 * delta)
 			player_head_clamp.y = lerp_clamp(player_head_clamp.y, angle2, angle1, 10.0 * delta)
 			player_head_clamp.x = lerp_clamp(player_head_clamp.x, -0.5, 0.5, 10.0 * delta)
-			
+
 			player.neck.global_rotation.y = player_head_clamp.y
 			player.neck.rotation.x = player_head_clamp.x
 			if current_look_at == global_position:
@@ -81,7 +81,7 @@ func body_entered(body):
 			pre_camera_movable = player.camera_movable
 			current_look_at = player.camera_front.global_position
 			player_head_clamp = player.neck.global_rotation
-			
+
 			player.camera_movable = false
 			player.is_squeezing = true
 			player.grabpack.lower_grabpack()
@@ -99,7 +99,7 @@ func body_exited(body):
 			queue_exit = false
 			usable = false
 			time.start()
-			
+
 			player.camera_movable = true
 			player.is_squeezing = false
 			player.grabpack.raise_grabpack()

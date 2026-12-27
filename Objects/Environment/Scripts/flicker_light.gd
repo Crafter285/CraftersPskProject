@@ -23,11 +23,11 @@ func _process(delta):
 	if Engine.is_editor_hint():
 		noise.noise.frequency = frequency
 	time_passed += delta
-	
+
 	var test = noise.noise.get_noise_1d(time_passed)
 	test = (test + 1.0) / 2.0
 	test = lerp(min_energy , 1.0, test)
-	
+
 	var sampled_noise = test
 	sampled_noise = abs(sampled_noise) * max_energy
 	if sampled_noise > visible_energy: light_energy = sampled_noise

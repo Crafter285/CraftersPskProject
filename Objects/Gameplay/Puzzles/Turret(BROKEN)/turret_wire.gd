@@ -18,12 +18,6 @@ func get_wire_length():
 		var distance = child.position.distance_to(child.hand_node.position)
 		var length = distance / max_wire_length
 		return length
-	#var length = 0.0
-	#for i in get_child_count():
-		#var child = get_child(0)
-		#var distance = child.position.distance_to(child.next_node.position)
-		#length += distance / max_wire_length
-	#return length
 
 func start_wire():
 	var only_segment = WIRE_SEGMENT_ONLY.instantiate()
@@ -43,7 +37,7 @@ func start_wire():
 func add_segment(previous, next, point):
 	var new_segment = WIRE_SEGMENT_ONLY.instantiate()
 	add_child(new_segment)
-	
+
 	if hand:
 		new_segment.get_node("MeshInstance3D").set_surface_override_material(0, preload("res://Player/Grabpack/Wire/WireMaterialRight.tres"))
 	else:
@@ -58,14 +52,13 @@ func add_segment(previous, next, point):
 	new_segment.global_position = point
 	new_segment.look_at(next.global_position)
 	new_segment.force_update_transform()
-	
+
 	if next is Area3D:
 		next.origin_node = new_segment
-	
-	#Save Angle:
-	
+
+
 	new_segment.angle = 0.0
-	
+
 	return new_segment
 
 func remove_segment(segment, previous, last):
@@ -83,12 +76,10 @@ func remove_segment(segment, previous, last):
 func get_retract_path():
 	if hand_container.position.distance_to(last_segment.position) < 0.1:
 		remove_segment(last_segment, last_segment.origin_node, last_segment.next_node)
-		print(last_segment)
 		return last_segment.position
 	else:
 		if last_segment.origin_node is Marker3D:
 			return wire_fake.global_position
-		print(last_segment)
 		return last_segment.position
 func end_wire():
 	for i in get_child_count():

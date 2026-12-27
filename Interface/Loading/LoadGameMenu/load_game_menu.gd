@@ -28,7 +28,7 @@ func load_menu():
 		new_button.name = str("Load", i)
 		vbox.add_child(new_button)
 		new_button.load_data(Game.saves[i])
- 
+
 func toggle():
 	if visible:
 		unload_menu()

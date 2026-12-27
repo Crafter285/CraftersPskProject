@@ -15,10 +15,6 @@ func _process(delta):
 		omni_light_3d.light_energy -= 1.0 * delta
 	return
 
-	#frame_1 += 5.0 * delta
-	#if frame_1 > 5.0:
-		#frame_1 = 0.0
-		#gpu_particles_3d.amount -= 1
 
 func _on_area_3d_body_entered(_body: Node3D) -> void:
 	impact.play()

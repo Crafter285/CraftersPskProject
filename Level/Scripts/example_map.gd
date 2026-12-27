@@ -68,12 +68,11 @@ func _on_event_trigger_triggered3() -> void:
 	Grabpack.set_movable(false)
 	camera_3d.global_position = Grabpack.player.neck.global_position
 	camera_3d.look_at(huggy_wuggy.raycast.global_position)
-	
+
 	door_3.closedoor()
 	var tween = create_tween()
 	tween.tween_property(Grabpack.player.neck, "global_rotation", camera_3d.global_rotation, 0.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	await tween.finished
-	
+
 	huggy_wuggy.set_state(2)
 	huggy_wuggy.visible = true
-	

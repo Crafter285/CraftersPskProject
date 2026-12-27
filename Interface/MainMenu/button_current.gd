@@ -14,8 +14,7 @@ func install_buttons(node: Node) -> void:
 		if i is Button:
 			i.mouse_entered.connect( func(): mouse_on(i))
 			i.mouse_exited.connect( func(): mouse_off())
-		
-		#repeat
+
 		install_buttons(i)
 
 func mouse_on(btn: Button):

@@ -18,14 +18,14 @@ func _process(_delta: float) -> void:
 	var length2: float = 0.0
 	if not left_hand_container.hand_attached:
 		length1 = left_wire_container.get_wire_length()
-		
+
 		length -= length1
 	if not right_hand_container.hand_attached:
 		length2 = right_wire_container.get_wire_length()
-		
+
 		length -= length2
 	sim_length = max_length - length1
-	
+
 	crosshair.set_value(length)
 
 func get_ancor():

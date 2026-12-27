@@ -36,10 +36,10 @@ func load_door():
 	if door_mesh: door_mesh.queue_free()
 	door_type_node = door_type.instantiate()
 	add_child(door_type_node)
-	
+
 	door_type_node.frame.reparent(self)
 	door_type_node.door.reparent($door)
-	
+
 	door_mesh = door_type_node.door
 	frame_mesh = door_type_node.frame
 func _process(_delta: float) -> void:

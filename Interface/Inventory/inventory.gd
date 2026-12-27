@@ -9,7 +9,7 @@ var notes_data: Array = []
 
 func scan_list(list_name: String, item_name: String):
 	var list: Array = get(list_name)
-	
+
 	if list == null:
 		return false
 	var found_item = false
@@ -20,7 +20,7 @@ func scan_list(list_name: String, item_name: String):
 
 func remove_item(list_name: String, item_name: String):
 	var list: Array = get(list_name)
-	
+
 	var removed: bool = false
 	for i in list.size():
 		if not removed:

@@ -1,6 +1,5 @@
 extends Node3D
 
-##The distance the player must be from the indicator for it to appear
 @export var radius: float = 1.0
 @export var enabled: bool = true
 @export var door: Node3D = null
@@ -19,7 +18,7 @@ func _ready():
 	circle.visible = false
 	set_indicator(0)
 	$Area/CollisionShape3D.shape.radius = radius
-	
+
 	if get_parent() is BasicInteraction:
 		ind_node = get_parent()
 		ind_node.connect("player_started_look", Callable(start_look))

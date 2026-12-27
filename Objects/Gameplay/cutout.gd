@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 		var target_rotation = 0.0
 		var stiffness =2.0
 		var damping = 0.95
-		
+
 		var force = (target_rotation - rotation_degrees.x) * stiffness
 		velocity += force * delta
 		velocity *= damping

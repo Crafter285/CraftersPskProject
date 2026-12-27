@@ -23,8 +23,7 @@ func _process(delta):
 			speed += acceleration * delta
 		if speed > -0.1 and speed < 0.1:
 			speed = 0.0
-	
-	#Move Minecart
+
 	if enabled and not speed == 0.0:
 		var pre_progress: float = progress_ratio
 		progress += speed * delta

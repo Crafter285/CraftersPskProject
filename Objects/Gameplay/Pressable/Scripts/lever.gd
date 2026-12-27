@@ -30,7 +30,6 @@ func set_has_lever(value: bool):
 	missing_lever = !value
 	interaction_indicator.visible = false
 	interaction_indicator.enabled = !value
-	#basic_interaction.enabled = !value
 
 func has_spare_lever():
 	return Inventory.scan_list("items_Keys", "Lever")

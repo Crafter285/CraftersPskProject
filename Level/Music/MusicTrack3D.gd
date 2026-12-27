@@ -1,5 +1,4 @@
 extends AudioStreamPlayer3D
-##Enable looping on the Stream values audiostream to loop the main track.
 class_name MusicTrack3D
 
 @export var InTrack: AudioStream
@@ -46,12 +45,10 @@ func Out():
 	play()
 	fadeIn()
 
-##Fades in your track.
 func fadeIn(speed: float = fade_speed, from_pos: float = 0.0):
 	play(from_pos)
 	volume_db = -80.0
 	fadingIn = true
-##Fades out your track.
 func fadeOut(speed: float = fade_speed):
 	fade_speed = speed
 	fadingOut = true

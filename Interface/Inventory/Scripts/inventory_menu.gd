@@ -34,21 +34,21 @@ func load_section(section: String, tab_button: Button):
 	for i in section_array.size():
 		var new_button = INV_BUTTON.instantiate()
 		buttons.add_child(new_button)
-		
+
 		new_button.text = section_array[i][0]
 		new_button.position.x = 166.0
 		new_button.position.y = -27.0
 		new_button.position.y += 45.0 * (i+1)
 		new_button.item_texture = section_array[i][1]
 		new_button.item_idx = i
-		
+
 		if section_array[i].size() > 2:
 			new_button.has_desc = true
 			new_button.description = section_array[i][2]
 		new_button.owner = get_tree().edited_scene_root
 	decription.visible = false
 	switch.play()
-	
+
 	if previous_tab_button:
 		previous_tab_button.modulate = "ffffff64"
 		previous_tab_button.remove_theme_stylebox_override("normal")
@@ -69,7 +69,7 @@ func item_clicked(button_node: Button):
 		previous_item_button.remove_theme_stylebox_override("normal")
 	previous_item_button = button_node
 	button_node.add_theme_stylebox_override("normal", STYLE_SELECTED)
-	
+
 	selected.global_position.y = button_node.global_position.y
 	selected.visible = true
 	item_image.texture = button_node.item_texture
@@ -99,14 +99,14 @@ func _unhandled_input(_event: InputEvent) -> void:
 			var switching_to: int = 0 if tab.get_child(0)==previous_tab_button else (1 if tab.get_child(1)==previous_tab_button else (2 if tab.get_child(2)==previous_tab_button else 3))
 			switching_to -= 1
 			if switching_to < 0: switching_to = 3
-			
+
 			load_section($Tabs.get_child(switching_to).name, $Tabs.get_child(switching_to))
 		if Input.is_action_just_pressed("rotate_right"):
 			var tab: = $Tabs
 			var switching_to: int = 0 if tab.get_child(0)==previous_tab_button else (1 if tab.get_child(1)==previous_tab_button else (2 if tab.get_child(2)==previous_tab_button else 3))
 			switching_to += 1
 			if switching_to > 3: switching_to = 0
-			
+
 			load_section($Tabs.get_child(switching_to).name, $Tabs.get_child(switching_to))
 
 func load_note(idx: int, note_title: String):

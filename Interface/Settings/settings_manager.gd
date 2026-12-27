@@ -6,8 +6,7 @@ func _ready() -> void:
 	GameSettings.connect("setting_changed", setting_changed)
 func reset_to_defualts():
 	GameSettings.setting_values = GameSettings.default_values
-	
-	#RESET OTHER
+
 	for i in GameSettings.setting_names.size():
 		GameSettings.setting_changed.emit(GameSettings.setting_names[i], GameSettings.setting_values[i])
 
@@ -27,17 +26,6 @@ func setting_changed(setting, value):
 		var fps_caps: Array[int] = [30, 60, 120, 144, 160, 165, 180, 200, 240, 360, 0]
 		Engine.max_fps = fps_caps[GameSettings.get_setting("fps_limit")]
 
-#func _on_settings_box_5_toggled(toggled_on: bool) -> void:
-	#GameSettings.mobile_controls = toggled_on
-	#if Grabpack.player != null:
-		#if toggled_on:
-			#if Grabpack.player.has_node("MobileControls"): return
-			#var mobile = load("res://Interface/Mobile/mobile_controls.tscn").instantiate()
-			#mobile.name = "MobileControls"
-			#Grabpack.player.add_child(mobile)
-		#else:
-			#if Grabpack.player.has_node("MobileControls"):
-				#Grabpack.player.get_node("MobileControls").queue_free()
 
 func apply():
 	var viewport: Viewport = get_viewport()

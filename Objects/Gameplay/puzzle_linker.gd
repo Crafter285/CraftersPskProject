@@ -37,6 +37,6 @@ func puzzle_deactive(idx):
 	if active == target_active:
 		deactivated_id = true
 	active[idx] = false
-	
+
 	if deactivated_id: deactivated.emit()
 	else: another_deactive.emit()

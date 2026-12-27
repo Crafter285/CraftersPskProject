@@ -105,7 +105,7 @@ func _on_hand_grab_grabbed(hand: bool) -> void:
 
 	if is_Conductive_source == true:
 		_setup_material()
-		player.conductive_mat = _mat 
+		player.conductive_mat = _mat
 		if type == 1:
 			hand_node.electra()
 			player.conductive_has_elec = true

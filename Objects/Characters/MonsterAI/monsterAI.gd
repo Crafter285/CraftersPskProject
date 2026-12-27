@@ -33,7 +33,6 @@ enum path_follow_state {
 @export var default_state: states = states.disabled
 @export var kill_distance: float = 3.0
 @export var death_screen_after_jumpscare: bool = true
-##Plays when state switches from disabled to something else.
 @export var spawn_animation: bool = false
 @export_subgroup("Roaming")
 @export var roaming_ai_marks: Node = null
@@ -52,7 +51,6 @@ enum path_follow_state {
 @export var glide_to_path_speed: float = 5.0
 @export var look_at_player_on_path: bool = false
 @export var base_speed_on_player: bool = false
-##Mess with this number until you feel the monster travels at an appropriate speed for your purpose.
 @export var speed_divider: float = 1.5
 @export var speed_animation_divider: float = 12.0
 @export var max_speed: float = 12.0
@@ -74,12 +72,10 @@ signal jumpscare_finished
 var current_state: states = states.disabled
 var current_action: actions = actions.walk
 
-#ROAMING VARIABLES:
 var current_mark: Marker3D = null
 var tracking_sound: bool = false
 var tracking_sound_position: Vector3 = Vector3.ZERO
 
-#PATH FOLLOW VARIABLES:
 var on_path: bool = false
 
 func _ready() -> void:
@@ -91,7 +87,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if current_state == states.disabled: return
-	
+
 	if spawning: return
 	if global_position.distance_to(Grabpack.player.global_position) < kill_distance:
 		set_state(states.disabled)
@@ -115,7 +111,7 @@ func roaming_process(delta: float) -> void:
 		current_mark = rand_mark
 	nav_agent.target_position = current_mark.global_transform.origin
 	if tracking_sound: nav_agent.target_position = tracking_sound_position
-	
+
 	move_ai(delta)
 func chase_process(delta: float) -> void:
 	if current_action == actions.idle: return
@@ -150,7 +146,7 @@ func move_ai(delta):
 
 	prev_look = lerp(prev_look, global_transform.origin + velocity, LERP_SPEED * delta)
 	if not  global_position==prev_look: look_at(prev_look)
-	
+
 	velocity = new_velocity
 func set_state(state: states):
 	idle_timer.stop()

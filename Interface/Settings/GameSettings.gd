@@ -18,7 +18,7 @@ func loaded_settings():
 		setting_changed.emit(setting_names[i], setting_values[i])
 func build_settings():
 	if built_settings: return
-	
+
 	for i in 5:
 		var current_tab = load(str("res://Interface/Settings/Tabs/settingsTab", i+1, ".tscn")).instantiate()
 		var getting_from = (current_tab if current_tab.get_child(0) is Button else (current_tab.get_child(0) if (current_tab.get_child(0).get_child(0) is Button or not current_tab.get_child(0).get_child(0)) else current_tab.get_child(0).get_child(0)))
@@ -28,7 +28,7 @@ func build_settings():
 				setting_values.append(getting_from.get_child(g).setting_default_value)
 				setting_type.append(false if (getting_from.get_child(g).multi_option and getting_from.get_child(g).options.size()==2 and getting_from.get_child(g).options[0]=="OFF") else true)
 		current_tab.queue_free()
-	
+
 	default_values = setting_values
 	built_settings = true
 

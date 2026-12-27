@@ -1,5 +1,4 @@
 extends Node
-##Allows you to add a lightning-like effect to the hand when the hand is disabled. Effect replaces the Next Pass of a MeshInstance3D's surface override material.
 class_name HandDisableParticles
 
 const HAND_DISABLE_PARTICLES = preload("uid://ynv5bqxdxt2l")

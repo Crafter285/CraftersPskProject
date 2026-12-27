@@ -1,8 +1,6 @@
 extends Node3D
 
-##If enabled, the jump pad will appear lit up, and will be able to be used by the players purple hand.
 @export var powered: bool = true
-##Hoe high the pad launches the player. Defualt value is 3.
 @export var jump_height: float = 3.0
 
 @onready var sm_jump_pad:MeshInstance3D = $SM_Jump_Pad
@@ -18,7 +16,7 @@ func _ready():
 
 func set_power(power: bool):
 	var material: ORMMaterial3D = sm_jump_pad.get_surface_override_material(0)
-	
+
 	if not power:
 		material.next_pass = null
 	else:

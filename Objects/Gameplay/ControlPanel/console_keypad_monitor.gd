@@ -18,7 +18,7 @@ func update_text():
 	for i in str(keypad.code).length():
 		code_str = str(code_str, str("_", " " if i+1 < code_full.length() else "") if (keypad.current_code.size() < 1 or (keypad.current_code.size() > 0 and keypad.current_code.size() <= i))else str(str(keypad.current_code[i]), " " if i+1 < code_full.length() else ""))
 	code_label.text = code_str
-	
+
 	if not code_str.contains("_"):
 		enter_label.text = "SUCCESS"
 		enter_label.add_theme_color_override("font_color", Color.GREEN)

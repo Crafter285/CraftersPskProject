@@ -4,7 +4,7 @@ extends RigidBody3D
 
 func collect():
 	hand_grab.release_grabbed()
-	
+
 	Grabpack.hud.gas_mask.recharge()
 	Grabpack.sound_manager.collect()
 	queue_free()

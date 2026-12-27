@@ -1,6 +1,4 @@
-
 extends AudioStreamPlayer
-##Enable looping on the Stream values audiostream to loop the main track.
 class_name MusicTrack
 
 @export var InTrack: AudioStream
@@ -54,19 +52,16 @@ func lower_to(volume: float, speed: float = fadingSpeed):
 	target_volume = volume
 	fadingSpeed = speed
 
-##Fades in your track.
 func instantIn(from_pos: float = 0.0):
 	play(from_pos)
 	volume_db = target_volume
 	fadingIn = false
 	fadingOut = false
-##Fades in your track.
 func fadeIn(speed: float = fade_speed, from_pos: float = 0.0):
 	play(from_pos)
 	volume_db = -50.0
 	fadingIn = true
 	fade_speed = speed
-##Fades out your track.
 func fadeOut(speed: float = fade_speed):
 	fade_speed = speed
 	fadingOut = true

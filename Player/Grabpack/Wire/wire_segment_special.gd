@@ -9,7 +9,7 @@ var for_hand: bool = false
 
 func _enter_tree() -> void:
 	if first:
-		if not for_hand: 
+		if not for_hand:
 			Grabpack.left_hand.wire_container.end_wire()
 		else:
 			Grabpack.right_hand.wire_container.end_wire()
@@ -28,6 +28,6 @@ func _process(_delta: float) -> void:
 			look_to = Grabpack.left_hand.wire_container.wire_point.global_position
 		else:
 			look_to = Grabpack.right_hand.wire_container.wire_point.global_position
-	
+
 	look_at(look_to)
 	scale.z = global_transform.origin.distance_to(look_to)

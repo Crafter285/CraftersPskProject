@@ -7,7 +7,6 @@ extends CharacterBody3D
 @onready var move_emitters: Node3D = $model/MoveEmitters
 @onready var fire_emitters: Node3D = $model/FireEmitters
 
-#SOUNDS
 @onready var windup: AudioStreamPlayer3D = $sfx/windup
 @onready var release: AudioStreamPlayer3D = $sfx/release
 @onready var in_place: AudioStreamPlayer3D = $sfx/in_place
@@ -27,10 +26,10 @@ func fire_emit(toggle: bool):
 
 func _physics_process(delta: float) -> void:
 	if not moving: return
-	
+
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
-	
+
 	var input_dir = get_input_direction()
 	input_dir = input_dir.normalized()
 	var forward_dir = -transform.basis.z
@@ -39,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = movement_dir.x * (speed * delta)
 	velocity.z = movement_dir.z * (speed * delta)
 	move_and_slide()
-	
+
 	if raycast.is_colliding():
 		rotation.x = raycast.get_collision_normal().x
 
@@ -57,7 +56,7 @@ func _on_hand_grab_let_go(_hand: bool) -> void:
 		wheel_anim.play("spin_loop")
 		moving = true
 		drive.play()
-		
+
 		hand_grab.queue_free()
 	else:
 		release.play()

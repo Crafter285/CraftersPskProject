@@ -7,9 +7,7 @@ extends Node3D
 @onready var gate = $gate
 
 @export_category("Settings")
-##Cosmetic of the gate.
 @export var gate_type: PackedScene = preload("res://Objects/Gameplay/Gates/GateTypes/gate_rail.tscn")
-##If enabled, the gate starts open.
 @export var open_by_defualt = false
 
 var prev_colour = null
@@ -35,12 +33,12 @@ func load_door():
 	if gate_mesh: gate_mesh.queue_free()
 	gate_type_node = gate_type.instantiate()
 	add_child(gate_type_node)
-	
+
 	gate_type_node.frame.reparent(self)
 	gate_type_node.gate.reparent($gate)
 	opening.stream = gate_type_node.open_sound
 	close.stream = gate_type_node.close_sound
-	
+
 	gate_mesh = gate_type_node.gate
 	frame_mesh = gate_type_node.frame
 func _process(_delta: float) -> void:
